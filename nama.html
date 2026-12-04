@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مؤسسة نمط الجوال للاتصالات - ابراهيم عبدالله محمد الربيش</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#417275;--orange:#E68635;--slate:#3E5A64;--ink:#231F20;--muted:#5f7174;--bg:#eef3f3;--soft:#f2f6f6;--line:#dfe8e8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Cairo','Plus Jakarta Sans',sans-serif;background:radial-gradient(circle at top right,rgba(65,114,117,.15),transparent 45%),radial-gradient(circle at bottom left,rgba(230,134,53,.12),transparent 45%),var(--bg);min-height:100vh;display:flex;justify-content:center;padding:20px;color:var(--ink)}
+.wrap{width:100%;max-width:430px;display:flex;flex-direction:column;gap:18px}
+.card{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 50px rgba(35,31,32,.12);border:1px solid rgba(65,114,117,.1)}
+.header{background:#fff;text-align:center;padding:26px 24px 30px;position:relative}
+.header img{width:250px;height:250px;display:block;margin:0 auto}
+.header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--teal),var(--orange))}
+.profile-box{padding:22px 22px 26px}
+.identity{background:linear-gradient(135deg,var(--teal),var(--slate));color:#fff;border-radius:20px;padding:18px;text-align:center;margin-bottom:18px}
+.identity .l{font-size:12.5px;opacity:.85}
+.identity .n{font-size:21px;font-weight:800;line-height:1.45;margin-top:2px}
+.actions{display:flex;flex-direction:column;gap:10px}
+.action-item{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:inherit;background:var(--soft);border:1.5px solid var(--line);border-radius:18px;padding:13px 14px;cursor:pointer;font:inherit;width:100%;text-align:start}
+.action-item:active{transform:scale(.98)}
+.action-right{display:flex;align-items:center;gap:12px}
+.icon-circle{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;border:1px solid var(--line)}
+.action-meta{display:flex;flex-direction:column}
+.action-label{font-size:12px;color:var(--muted)}
+.action-value{font-size:17px;font-weight:700;direction:ltr;text-align:right}
+.action-tag{font-size:12px;font-weight:700;color:#fff;background:var(--orange);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.ico-group{display:flex;gap:10px}
+.ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none}
+.ico svg{width:23px;height:23px}
+.ico.call{background:var(--teal)}
+.ico.chat{background:var(--orange)}
+.ico:active{transform:scale(.92)}
+.phone-row{cursor:default}
+.save-btn{margin-top:16px;width:100%;border:0;background:var(--teal);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:15px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.footer-note{margin-top:12px;text-align:center;font-size:12px;color:var(--muted)}
+.section-title{font-size:18px;font-weight:800;color:var(--teal);text-align:center;margin:2px 0 -4px}
+.bank-card{background:#fff;border-radius:26px;box-shadow:0 20px 50px rgba(35,31,32,.1);border:1px solid rgba(65,114,117,.1);padding:22px 20px 22px;text-align:center}
+.bank-tag{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:13px;padding:5px 16px;border-radius:999px}
+.bank-holder{font-size:19px;font-weight:800;color:var(--teal);margin:10px 0 14px;line-height:1.5}
+.qr{display:inline-block;width:200px;height:200px;padding:10px;border:4px solid var(--orange);border-radius:18px;background:#fff}
+.qr svg{width:100%;height:100%;display:block}
+.qr-note{font-size:12.5px;color:var(--muted);margin:8px 0 14px}
+.rows{display:grid;gap:8px;text-align:start}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border:0;border-radius:14px;padding:11px 13px;font:inherit;font-size:13.5px;color:var(--ink);width:100%}
+.r b{direction:ltr;font-size:14.5px;color:var(--slate);word-break:break-all;text-align:right;flex:1}
+.r b.ar{direction:rtl}
+.r span{color:var(--muted);white-space:nowrap}
+.r i{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:999px;padding:3px 10px}
+button.r{cursor:pointer} button.r:active{transform:scale(.98)}
+.toast{position:fixed;bottom:24px;left:0;right:0;margin:auto;width:max-content;max-width:90%;background:var(--slate);color:#fff;padding:11px 18px;border-radius:30px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="card">
+  <div class="header"><img alt="شعار مؤسسة نمط الجوال للاتصالات" src="data:image/webp;base64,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"></div>
+  <div class="profile-box">
+    <div class="identity"><div class="l">مؤسسة نمط الجوال للاتصالات</div><div class="n">ابراهيم عبدالله محمد الربيش</div></div>
+    <div class="actions">
+      <div class="action-item phone-row">
+  <div class="action-right"><div class="icon-circle">📱</div><div class="action-meta"><span class="action-label">رقم الجوال</span><span class="action-value">050 154 0013</span></div></div>
+  <div class="ico-group">
+    <a class="ico call" href="tel:+966501540013" aria-label="اتصال"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.4.57 3.5a1 1 0 0 1-.25 1z"/></svg></a>
+    <a class="ico chat" href="https://wa.me/966501540013" aria-label="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.4.6.6-2.3-.2-.3A8 8 0 0 1 12 4zm-3 3.5c-.3 0-.7.1-1 .5-.4.5-1 1.3-.7 2.600.4 1.500 1.500 3 3.200 4.200 1.600 1.100 3.100 1.400 4 1.300.8-.1 1.600-.7 1.800-1.400.1-.4 0-.7-.2-.8l-1.600-.8c-.3-.1-.5 0-.7.200l-.6.700c-.1.200-.3.200-.6.100-1-.4-2.200-1.400-2.800-2.600-.1-.3 0-.4.100-.5l.4-.5c.1-.2.200-.4.100-.6l-.7-1.600c-.1-.3-.3-.4-.5-.4z"/></svg></a>
+  </div>
+</div>
+    </div>
+    <button type="button" class="save-btn" id="save"><span>💾</span><span>حفظ جهة الاتصال (vCard)</span></button>
+    <p class="footer-note">اضغط على أي وسيلة تواصل للتنفيذ المباشر أو احفظ البيانات في هاتفك</p>
+  </div>
+</section>
+
+<section class="bank-card">
+  <div class="bank-tag">الحساب الشخصي</div>
+  <div class="bank-holder">ابراهيم عبدالله محمد الربيش</div>
+  <div class="qr"><svg class="q" data-n="41" data-b="/iwXoT/BIhBKEG6yQaQLt1JExxXbqHweMuwWrgSRB/qqqqr+Aes/ZAC+SETQPiAHLoSs/thavJTYNqaiVb7zoBR9IeQZcSVYycTIS+ljmzkG0HpL8cZTKgVr0rdJr3E0vNOe/NIILjS4841i7qGcGUm4LiJZYVq7KSQDWqtGtF5SaL6F3GXwaoSjRZnSkA2557AM7TTCITEGSn6ssskhUZZJNrOnUXlf/wBmi/DFf5CoFWqQX5CSUTusY+OPrdZ6rAwu6pqzTWkElQ0jgv7UU/RWAA=="></svg></div>
+  <div class="qr-note">امسح الباركود لنسخ بيانات الحساب</div>
+  <div class="rows">
+    <div class="r"><span>البنك</span><b class="ar">مصرف الراجحي</b></div>
+    <button class="r copy" data-v="418000010006080266936" data-m="تم نسخ رقم الحساب"><span>رقم الحساب</span><b>418000010006080266936</b><i>نسخ</i></button>
+    <button class="r copy" data-v="SA7180000418608010266936" data-m="تم نسخ الآيبان"><span>الآيبان</span><b>SA71 8000 0418 6080 1026 6936</b><i>نسخ</i></button>
+    <div class="r"><span>سويفت</span><b>RJHISARI</b></div>
+  </div>
+</section>
+<section class="card extra">
+  <div class="profile-box" style="padding:18px 20px"><div class="action-item phone-row">
+  <div class="action-right"><div class="icon-circle">📱</div><div class="action-meta"><span class="action-label">رقم المؤسسة</span><span class="action-value">053 209 9094</span></div></div>
+  <div class="ico-group">
+    <a class="ico call" href="tel:+966532099094" aria-label="اتصال"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.4.57 3.5a1 1 0 0 1-.25 1z"/></svg></a>
+    <a class="ico chat" href="https://wa.me/966532099094" aria-label="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.4.6.6-2.3-.2-.3A8 8 0 0 1 12 4zm-3 3.5c-.3 0-.7.1-1 .5-.4.5-1 1.3-.7 2.600.4 1.500 1.500 3 3.200 4.200 1.600 1.100 3.100 1.400 4 1.300.8-.1 1.600-.7 1.800-1.400.1-.4 0-.7-.2-.8l-1.600-.8c-.3-.1-.5 0-.7.200l-.6.700c-.1.200-.3.200-.6.100-1-.4-2.200-1.400-2.800-2.600-.1-.3 0-.4.100-.5l.4-.5c.1-.2.200-.4.100-.6l-.7-1.600c-.1-.3-.3-.4-.5-.4z"/></svg></a>
+  </div>
+</div></div>
+</section>
+
+<section class="bank-card">
+  <div class="bank-tag">حساب المؤسسة</div>
+  <div class="bank-holder">مؤسسة نمط الجوال للاتصالات</div>
+  <div class="qr"><svg class="q" data-n="41" data-b="/nWXoT/BERBKEG60AaQLt170xxXbqkweMuwWqgCRB/qqqqr+AdgdZAC+WUTQPgAlLoSs0djaPJTSliaiUbe96BR9MGatcSVYSPTIS+lCmjkG0Fp58cZTajnr0rdrrpE0tNqe7PIMInWQ451nDm2cGUqOKCJZAYq7CiQT4ipGtF5WqL6F3EnI6gSjQ5FSkAmKuRAM7TbKUTEGSn/rM0kBU3pJNpOnI/lf/wBwy/DFf4dIFWqQVNCSUTusG+OPrdZirAAO6piTSWkEtC0jgv7VQ/RWAA=="></svg></div>
+  <div class="qr-note">امسح الباركود لنسخ بيانات الحساب</div>
+  <div class="rows">
+    <div class="r"><span>البنك</span><b class="ar">مصرف الراجحي</b></div>
+    <button class="r copy" data-v="212000010006086122214" data-m="تم نسخ رقم الحساب"><span>رقم الحساب</span><b>212000010006086122214</b><i>نسخ</i></button>
+    <button class="r copy" data-v="SA0980000212608016122214" data-m="تم نسخ الآيبان"><span>الآيبان</span><b>SA09 8000 0212 6080 1612 2214</b><i>نسخ</i></button>
+    <div class="r"><span>سويفت</span><b>RJHISARI</b></div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+document.querySelectorAll('svg.q').forEach(s=>{const n=+s.dataset.n,b=atob(s.dataset.b);let d='';for(let r=0;r<n;r++){let c=0;while(c<n){const i=r*n+c,k=(b.charCodeAt(i>>3)>>(7-(i&7)))&1;if(k){let e=c;for(;e<n;e++){const j=r*n+e;if(!((b.charCodeAt(j>>3)>>(7-(j&7)))&1))break}d+='M'+c+' '+r+'h'+(e-c)+'v1h-'+(e-c)+'z';c=e}else c++}}s.setAttribute('viewBox','-2 -2 '+(n+4)+' '+(n+4));s.setAttribute('shape-rendering','crispEdges');s.innerHTML='<rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path fill="#417275" d="'+d+'"/>'});
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)}
+async function copyText(t,m){
+  try{await navigator.clipboard.writeText(t);toast(m)}
+  catch(e){
+    try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast(m)}
+    catch(e2){toast(t)}
+  }
+}
+document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>copyText(b.dataset.v,b.dataset.m));
+$('save').onclick=async()=>{
+  const vcf=['BEGIN:VCARD','VERSION:3.0',
+   'N;CHARSET=UTF-8:الربيش;ابراهيم عبدالله محمد;;;',
+   'FN;CHARSET=UTF-8:ابراهيم عبدالله محمد الربيش',
+   'ORG;CHARSET=UTF-8:مؤسسة نمط الجوال للاتصالات',
+   'TEL;TYPE=CELL,VOICE:+966501540013',
+   'TEL;TYPE=WORK,VOICE:+966532099094',
+   'END:VCARD'].join('\r\n');
+  const blob=new Blob([vcf],{type:'text/vcard;charset=utf-8'});
+  let ok=false;
+  try{ if(window.claude&&claude.use){const d=await claude.use('downloads'); if(d){await d.save({filename:'Nameat_AlJawwal.vcf',data:blob});ok=true;}} }catch(e){}
+  if(!ok){try{
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Nameat_AlJawwal.vcf';document.body.appendChild(a);a.click();a.remove();ok=true;
+  }catch(e){}}
+  if(ok)toast('افتح الملف لحفظ جهة الاتصال');else copyText('ابراهيم عبدالله محمد الربيش +966501540013','تم نسخ الاسم والرقم لإضافتهما يدويًا');
+};
+</script>
+</body>
+</html>
